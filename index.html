@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Cyrille Alexandrina HALL consacré à son parcours d'apprentissage de l'intelligence artificielle.">
+  <title>Mon parcours en intelligence artificielle — Cyrille Alexandrina HALL</title>
+
+  <style>
+    :root {
+      --noir: #111111;
+      --blanc: #ffffff;
+      --fond: #f5f5f5;
+      --gris: #777777;
+      --bordure: #e5e5e5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--blanc);
+      color: var(--noir);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--gris);
+    }
+
+    .menu a:hover {
+      color: var(--noir);
+    }
+
+    .hero {
+      min-height: 620px;
+      padding: 110px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: var(--fond);
+    }
+
+    .surtitre {
+      color: var(--gris);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 82px);
+      letter-spacing: -5px;
+      line-height: 1.05;
+      max-width: 900px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      color: var(--gris);
+      max-width: 570px;
+      margin-top: 25px;
+      font-size: 17px;
+    }
+
+    .bouton {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 13px 25px;
+      background: var(--noir);
+      color: var(--blanc);
+      border-radius: 30px;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .bouton:hover {
+      background: #444;
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 1050px;
+      margin: auto;
+      padding: 95px 24px;
+    }
+
+    .numero {
+      color: var(--gris);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      letter-spacing: -2px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .intro {
+      max-width: 700px;
+      color: #555;
+      font-size: 16px;
+    }
+
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .carte {
+      padding: 28px;
+      background: var(--fond);
+      border-radius: 14px;
+      border: 1px solid var(--bordure);
+    }
+
+    .carte h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .carte p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .etape {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 25px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    .etape .date {
+      color: var(--gris);
+      font-size: 13px;
+    }
+
+    .etape h3 {
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .etape p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .statut {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 11px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      font-size: 11px;
+      color: #555;
+    }
+
+    .competences {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .competence {
+      padding: 10px 16px;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .bandeau {
+      background: var(--noir);
+      color: var(--blanc);
+      max-width: none;
+      padding: 90px 24px;
+    }
+
+    .bandeau-interieur {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .bandeau .numero,
+    .bandeau .intro {
+      color: #aaa;
+    }
+
+    .bandeau .carte {
+      background: #1c1c1c;
+      border-color: #333;
+    }
+
+    .bandeau .carte p {
+      color: #aaa;
+    }
+
+    .bandeau .carte h3 {
+      color: white;
+    }
+
+    .reflection {
+      padding: 35px;
+      background: var(--fond);
+      border-left: 3px solid var(--noir);
+      margin-top: 30px;
+      color: #555;
+      font-size: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--bordure);
+      padding: 30px 24px;
+      text-align: center;
+      color: var(--gris);
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .menu {
+        gap: 13px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .grille {
+        grid-template-columns: 1fr;
+      }
+
+      .etape {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      section {
+        padding: 70px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#accueil">CYRILLE HALL.</a>
+
+    <div class="menu">
+      <a href="#apropos">À propos</a>
+      <a href="#parcours">Mon parcours</a>
+      <a href="#connaissances">Connaissances</a>
+      <a href="#competences">Compétences</a>
+      <a href="#bilan">Mon bilan</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ACCUEIL -->
+  <div class="hero" id="accueil">
+    <div class="surtitre">Portfolio d'apprentissage · 2026</div>
+
+    <h1>
+      Comprendre<br>
+      l'intelligence artificielle.
+    </h1>
+
+    <p>
+      Un parcours de découverte, d'apprentissage et de réflexion
+      sur les nouvelles possibilités offertes par l'intelligence artificielle.
+    </p>
+
+    <a class="bouton" href="#apropos">Découvrir mon parcours</a>
+  </div>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="numero">01 — PRÉSENTATION</div>
+    <h2>À propos de moi.</h2>
+
+    <p class="intro">
+      Je suis <strong>Cyrille Alexandrina HALL</strong>, élève en
+      Secondaire 4. Dans le cadre de ma formation à Cisco Networking
+      Academy, j'ai choisi de suivre le cours
+      « Introduction à l'intelligence artificielle moderne ».
+
+      Ce portfolio présente mon parcours d'apprentissage, les notions
+      étudiées, les compétences que je développe et ma réflexion
+      sur l'importance de l'intelligence artificielle dans le monde actuel.
+    </p>
+
+    <div class="grille">
+      <div class="carte">
+        <h3>Ma formation</h3>
+        <p>Cisco Networking Academy</p>
+      </div>
+
+      <div class="carte">
+        <h3>Mon cours</h3>
+        <p>Introduction à l'intelligence artificielle moderne</p>
+      </div>
+
+      <div class="carte">
+        <h3>Mon établissement</h3>
+        <p>Collège Catts Pressoir</p>
+      </div>
+
+      <div class="carte">
+        <h3>Mon niveau</h3>
+        <p>Secondaire 4</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="parcours">
+    <div class="numero">02 — APPRENTISSAGE</div>
+    <h2>Mon parcours d'apprentissage.</h2>
+
+    <p class="intro">
+      Voici les premières notions abordées dans ma formation et
+      les différents sujets que je dois encore approfondir.
+    </p>
+
+    <div style="margin-top:40px;">
+
+      <div class="etape">
+        <div class="date">Module 1</div>
+        <div>
+          <h3>Introduction au cours</h3>
+          <p>
+            Découverte des objectifs de la formation et des notions
+            fondamentales liées à l'intelligence artificielle.
+          </p>
+          <span class="statut">Étudié</span>
+        </div>
+      </div>
+
+      <div class="etape">
+        <div class="date">Module 1</div>
+        <div>
+          <h3>Détection d'objets</h3>
+          <p>
+            Découverte de la manière dont un système d'intelligence
+            artificielle peut reconnaître et localiser plusieurs objets
+            dans une image.
+          </p>
+          <span class="statut">Étudié</span>
+        </div>
+      </div>
+
+      <div class="etape">
+        <div class="date">Module 1</div>
+        <div>
+          <h3>Autres notions de vision par ordinateur</h3>
+          <p>
+            Recherche de similarité, segmentation d'images et
+            reconnaissance optique de caractères.
+          </p>
+          <span class="statut">À approfondir</span>
+        </div>
+      </div>
+
+      <div class="etape">
+        <div class="date">Module 1</div>
+        <div>
+          <h3>Traduction automatique et agents conversationnels</h3>
+          <p>
+            Découverte de la traduction par intelligence artificielle,
+            du fonctionnement des agents conversationnels et de leurs limites.
+          </p>
+          <span class="statut">À approfondir</span>
+        </div>
+      </div>
+
+      <div class="etape">
+        <div class="date">Module 1</div>
+        <div>
+          <h3>Intelligence artificielle générative</h3>
+          <p>
+            Étude des possibilités de création de contenu et des
+            différentes utilisations de l'intelligence artificielle.
+          </p>
+          <span class="statut">À approfondir</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONNAISSANCES -->
+  <section id="connaissances">
+    <div class="numero">03 — CONNAISSANCES</div>
+    <h2>Ce que j'ai appris.</h2>
+
+    <p class="intro">
+      Parmi les premières notions étudiées, la détection d'objets
+      m'a permis de mieux comprendre comment l'intelligence artificielle
+      peut analyser une image.
+    </p>
+
+    <div class="grille">
+      <div class="carte">
+        <h3>Localisation des objets</h3>
+        <p>
+          Elle permet de déterminer où se trouve un objet dans une image,
+          généralement à l'aide d'un cadre rectangulaire.
+        </p>
+      </div>
+
+      <div class="carte">
+        <h3>Classification des images</h3>
+        <p>
+          Elle permet d'identifier la catégorie à laquelle appartient
+          un objet ou une partie d'une image.
+        </p>
+      </div>
+
+      <div class="carte">
+        <h3>Détection d'objets</h3>
+        <p>
+          Elle associe la localisation et la classification afin
+          d'identifier plusieurs objets dans une même image.
+        </p>
+      </div>
+
+      <div class="carte">
+        <h3>Exemple concret</h3>
+        <p>
+          Un système peut analyser une photographie et reconnaître
+          différentes personnes, voitures ou animaux présents dans celle-ci.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences">
+    <div class="numero">04 — DÉVELOPPEMENT PERSONNEL</div>
+    <h2>Les compétences que je développe.</h2>
+
+    <p class="intro">
+      Cette formation contribue progressivement au développement
+      de compétences utiles dans le domaine du numérique et au-delà.
+    </p>
+
+    <div class="competences">
+      <span class="competence">Compréhension de l'IA</span>
+      <span class="competence">Observation</span>
+      <span class="competence">Esprit d'analyse</span>
+      <span class="competence">Culture numérique</span>
+      <span class="competence">Recherche d'informations</span>
+      <span class="competence">Esprit critique</span>
+      <span class="competence">Apprentissage autonome</span>
+      <span class="competence">Communication</span>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <div class="bandeau" id="applications">
+    <div class="bandeau-interieur">
+      <div class="numero">05 — DANS LE MONDE RÉEL</div>
+      <h2>Les applications de l'intelligence artificielle.</h2>
+
+      <p class="intro">
+        L'intelligence artificielle est aujourd'hui présente dans
+        de nombreux domaines et transforme progressivement
+        notre manière de travailler, d'apprendre et de communiquer.
+      </p>
+
+      <div class="grille">
+        <div class="carte">
+          <h3>Éducation</h3>
+          <p>
+            Accompagnement de l'apprentissage, explication de notions
+            et aide à la recherche.
+          </p>
+        </div>
+
+        <div class="carte">
+          <h3>Santé</h3>
+          <p>
+            Analyse d'images médicales et assistance à certaines
+            tâches des professionnels.
+          </p>
+        </div>
+
+        <div class="carte">
+          <h3>Commerce</h3>
+          <p>
+            Analyse des besoins des clients et amélioration
+            de certains services.
+          </p>
+        </div>
+
+        <div class="carte">
+          <h3>Technologie</h3>
+          <p>
+            Reconnaissance d'images, traduction automatique
+            et assistants numériques.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILAN -->
+  <section id="bilan">
+    <div class="numero">06 — RÉFLEXION</div>
+    <h2>Mon bilan personnel.</h2>
+
+    <p class="intro">
+      Cette formation représente une occasion de découvrir
+      une technologie qui occupe une place de plus en plus importante
+      dans notre société.
+    </p>
+
+    <div class="reflection">
+      L'étude de la détection d'objets m'a particulièrement permis
+      de comprendre que l'intelligence artificielle ne se limite pas
+      à répondre à des questions. Elle peut également analyser des images,
+      reconnaître des éléments et fournir des informations utiles.
+
+      <br><br>
+
+      Je souhaite poursuivre cet apprentissage afin de mieux comprendre
+      les possibilités de l'intelligence artificielle, mais aussi ses limites
+      et l'importance de l'utiliser de manière responsable.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Cyrille Alexandrina HALL</strong>
+  <p>Portfolio d'apprentissage · Cisco Networking Academy · 2026</p>
+</footer>
+
+</body>
+</html>
